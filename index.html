@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apex Tree Service</title>
+<meta name="description" content="Apex Tree Service: tree removal, pruning, storm response and stump grinding. Call for a free consult.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Apex Tree Service">
+<meta property="og:description" content="Tree removal and tree care across Wisconsin. Call (715) 209-5645 for a free consult.">
+<meta property="og:image" content="logo-cut.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+  --bg:#1b1b1c;--bg2:#141415;--panel:#222224;--line:#3a3a3d;
+  --ink:#f2f2f2;--soft:#b9b9bc;
+  --walnut:#d9a273;
+  --steel:linear-gradient(100deg,#a9a8a6 0%,#c4c3c1 22%,#e6e4e3 52%,#f2f1f0 60%,#d8d7d5 82%,#b9b8b6 100%);
+  --steel-h:linear-gradient(100deg,#b6b5b3 0%,#d2d1cf 22%,#efedec 52%,#fbfaf9 60%,#e2e1df 82%,#c5c4c2 100%);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:88px;scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.25;margin:0 0 .7em;font-weight:300;text-transform:uppercase;letter-spacing:.12em}
+h1{font-size:clamp(24px,2.8vw,36px);font-weight:300;letter-spacing:.14em;line-height:1.35}
+h2{font-size:clamp(20px,2.1vw,27px);font-weight:300;letter-spacing:.16em}
+h3{font-size:15px;font-weight:400;letter-spacing:.14em}
+.metal{color:#e6e4e3;background:linear-gradient(100deg,#b4b3b1 0%,#e6e4e3 45%,#f4f3f2 55%,#cfcecc 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+@media (forced-colors:active){.metal{-webkit-text-fill-color:currentColor;background:none}}
+p{margin:0 0 1em}
+a{color:var(--walnut)}
+img{max-width:100%;height:auto;display:block}
+:focus-visible{outline:3px solid #ffffff;outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(56px,7vw,112px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--bg2)}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+.lede{font-size:clamp(16px,1.6vw,18px);font-weight:300;max-width:58ch;color:var(--soft)}
+.ph{display:inline-block;border:1px dashed currentColor;border-radius:4px;padding:0 8px;font-style:italic}
+.skip{position:absolute;left:12px;top:-80px;z-index:100;background:#fff;color:#111;padding:12px 18px;font-weight:700;border-radius:6px;text-decoration:none}
+.skip:focus{top:12px}
+
+/* metal buttons */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:13px 26px;border-radius:4px;font:500 14px/1.1 Montserrat,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .2s ease,box-shadow .2s ease}
+.btn svg{flex:none}
+.btn.metal-btn{background:var(--steel);color:#111;border-color:#7a7b79;text-shadow:0 1px 0 rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 0 rgba(0,0,0,.2),0 4px 10px rgba(0,0,0,.5)}
+.btn.metal-btn:hover{background:var(--steel-h);transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -2px 0 rgba(0,0,0,.2),0 8px 16px rgba(0,0,0,.55)}
+.btn.metal-btn:active{transform:translateY(0);box-shadow:inset 0 2px 3px rgba(0,0,0,.25)}
+.btn.ghost{color:#f2f2f2;background:transparent;border-color:#a9afb4}
+.btn.ghost:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+.btn.ti{background:radial-gradient(circle at 35% 25%,#b0b2b4 0%,#97999c 50%,#838588 100%);color:#151515;border-color:#5e6164;box-shadow:inset 0 -2px 4px rgba(0,0,0,.16),0 3px 8px rgba(0,0,0,.45);min-height:46px;padding:12px 20px;font-size:13px}
+.btn.ti:hover{background:radial-gradient(circle at 35% 25%,#bcbec0 0%,#a3a5a8 50%,#8e9093 100%);transform:translateY(-2px)}
+.btn.big{min-height:56px;font-size:15px;padding:16px 30px}
+
+/* header */
+header.top{position:sticky;top:0;z-index:50;background:rgba(27,27,28,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+header.top{border-bottom:1px solid #2c2c2e}
+.bar{display:flex;align-items:center;gap:18px;min-height:76px;padding-inline:max(5vw,16px);max-width:1340px;margin-inline:auto}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none}
+.logo img{mix-blend-mode:lighten}
+.logo .mk{width:50px;height:auto}
+.logo .wd{width:150px;height:auto}
+nav.main ul{display:flex;gap:2px;list-style:none;margin:0;padding:0}
+nav.main a{display:block;padding:12px 12px;color:#e6e6e6;text-decoration:none;font:400 13px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;border-radius:4px}
+nav.main a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.menu-btn{display:none;min-height:48px;min-width:48px;background:transparent;color:#fff;border:1px solid #a9afb4;border-radius:4px;font:600 15px Montserrat,sans-serif;padding:0 14px;cursor:pointer}
+.bar .btn{min-height:44px;padding:10px 16px;font-size:13px}
+@media(max-width:1060px){
+  .menu-btn{display:inline-flex;align-items:center}
+  nav.main{position:absolute;left:0;right:0;top:100%;background:#161617;border-bottom:1px solid var(--line);display:none}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;padding:8px max(5vw,16px) 16px}
+  nav.main a{padding:14px 8px;font-size:17px}
+}
+@media(max-width:600px){.bar .call-lbl{display:none}.logo .wd{width:118px}.logo .mk{width:40px}.bar{gap:10px}}
+
+/* hero */
+.hero{position:relative;min-height:min(92vh,900px);display:grid;align-items:center;overflow:hidden;background:#0d0f0e}
+.hero-media{position:absolute;inset:0}
+.hero-media img,.hero-media video{width:100%;height:100%;object-fit:cover}
+.hero-media img{animation:drift 38s ease-in-out infinite alternate;transform-origin:60% 40%}
+@keyframes drift{from{transform:scale(1.04) translate3d(0,0,0)}to{transform:scale(1.16) translate3d(-3%,2%,0)}}
+.hero.paused .hero-media img{animation-play-state:paused}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,27,28,.6) 0%,rgba(27,27,28,.45) 45%,rgba(27,27,28,.85) 80%,#1b1b1c 100%),linear-gradient(90deg,rgba(20,20,21,.8) 0%,rgba(20,20,21,.35) 70%)}
+.hero-copy{position:relative;z-index:2;max-width:1240px;width:100%;margin-inline:auto;padding:clamp(48px,7vw,96px) max(5vw,16px) clamp(72px,8vw,104px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero-logo{justify-self:center;width:min(100%,440px);height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.7))}
+@media(max-width:860px){.hero-copy{grid-template-columns:minmax(0,1fr)}.hero-logo{order:-1;width:min(70vw,300px)}}
+.hero-copy .lede{color:#dcdcdf}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;margin:28px 0 22px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 28px;list-style:none;padding:0;margin:0;color:#dcdcdf;font-weight:400;font-size:15px}
+.hero-meta li{display:flex;align-items:center;gap:10px}
+.hero-meta li+li{border-left:1px solid #6b6b6f;padding-left:28px}
+.pause{position:absolute;z-index:3;right:max(5vw,16px);bottom:20px;min-height:44px;min-width:44px;padding:0 14px;display:inline-flex;align-items:center;gap:8px;background:rgba(20,20,21,.75);color:#fff;border:1px solid #a9afb4;border-radius:4px;font:600 14px Montserrat,sans-serif;cursor:pointer}
+
+/* aerial proof */
+.aerial{position:relative;overflow:hidden;background:#111 url(hero-poster.jpg) center/cover no-repeat;min-height:clamp(300px,38vw,460px);display:grid;align-items:center}
+.band-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.aerial::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#1b1b1c 0%,rgba(20,20,21,.55) 25%,rgba(20,20,21,.55) 75%,#1b1b1c 100%)}
+.aerial ul{z-index:2;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.band-pause{bottom:16px}
+.aerial ul{position:relative;width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;list-style:none;margin:0 auto;padding:clamp(36px,5vw,64px) max(5vw,16px);max-width:1240px}
+.aerial li{border-left:1px solid #8d9297;padding-left:20px}
+.aerial strong{display:block;font:200 clamp(24px,2.6vw,34px)/1.1 Montserrat,sans-serif;letter-spacing:.06em;margin-bottom:4px}
+.aerial span.l{color:#d6d6d9;font-weight:400}
+@media(max-width:800px){.aerial ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* services */
+.head-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:36px}
+.head-row p{margin:0;max-width:50ch;color:var(--soft)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:940px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:6px;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.45)}
+.card svg{margin-bottom:14px}
+.card p{color:var(--soft);margin:0}
+.card .btn{margin-top:auto;align-self:flex-start}
+.card p{margin-bottom:18px!important}
+.note{font-size:15px;color:var(--soft);margin-top:20px}
+
+/* checker */
+.checker{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:start}
+@media(max-width:880px){.checker{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:400;font-size:17px;margin-bottom:12px;padding:0}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:flex-start;padding:13px 16px;border:1px solid rgba(217,162,115,.4);border-radius:6px;cursor:pointer;min-height:50px;background:var(--panel)}
+.opt:hover{border-color:#d9a273}
+.opt input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:1px 0 0;flex:none;border:1.5px solid #d9a273;border-radius:4px;background:transparent;cursor:pointer;display:grid;place-items:center}
+.opt input:checked{background:#d9a273 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23151515' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.opt input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.opt:has(input:checked){border-color:#d9a273;background:rgba(217,162,115,.10)}
+.result{background:#1f1f21;border:1px solid #55555a;border-radius:8px;padding:28px;position:sticky;top:100px}
+.result h3{font:300 18px/1.4 Montserrat,sans-serif;letter-spacing:.08em}
+.lvl{display:inline-block;font:500 13px Montserrat,sans-serif;letter-spacing:.04em;padding:6px 12px;border-radius:3px;margin-bottom:12px}
+.lvl.e{background:#b3261e;color:#fff}
+.lvl.s{background:var(--walnut);color:#111}
+.lvl.p{background:var(--steel);color:#111}
+.result ul{padding-left:20px;margin:0 0 16px;color:#dcdcdf}
+.result .acts{display:flex;flex-wrap:wrap;gap:10px}
+.result .fine{font-size:14px;color:var(--soft);margin:14px 0 0}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{position:relative;padding-top:70px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#b0b2b4 0%,#97999c 45%,#828487 100%);color:#151515;border:1px solid #5e6164;display:grid;place-items:center;font:500 20px Montserrat,sans-serif;box-shadow:inset 0 0 0 3px rgba(0,0,0,.06),inset 0 -3px 6px rgba(0,0,0,.18),0 3px 8px rgba(0,0,0,.45)}
+.steps li:not(:last-child)::after{content:"";position:absolute;top:25px;left:62px;right:-12px;height:1px;background:#3a3a3d}
+.steps p{color:var(--soft);margin:0}
+@media(max-width:880px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li::after{display:none}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* crew */
+.crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:940px){.crew{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.crew{grid-template-columns:minmax(0,1fr)}}
+.person{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.photo{aspect-ratio:4/5;display:grid;place-items:center;text-align:center;padding:16px;background:radial-gradient(circle at 50% 38%,#2e2e31 0 28%,transparent 29%),linear-gradient(180deg,#262628,#1a1a1b);border-bottom:1px solid var(--line);color:var(--soft);font-weight:600}
+.person .t{padding:20px 22px 24px}
+.person p{margin:0;color:var(--walnut);font-weight:400}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;list-style:none;padding:0}
+.tags li{font-size:14px;font-weight:600;padding:4px 10px;border-radius:3px;border:1px dashed #8a8a8f;color:var(--soft)}
+
+/* area + reviews */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:880px){.split{grid-template-columns:minmax(0,1fr)}}
+.box{border:1px solid var(--line);border-radius:6px;padding:30px;background:var(--panel)}
+.box.photo-box{position:relative;overflow:hidden;background:#111 url(forest-light.jpg) center/cover}
+.box.photo-box::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,21,.86),rgba(20,20,21,.94))}
+.box.photo-box>*{position:relative}
+.area-big{font:300 clamp(30px,3.6vw,44px)/1.1 Montserrat,sans-serif;margin:0 0 14px}
+.empty{border:1px dashed #8a8a8f;border-radius:6px;padding:22px;color:var(--soft)}
+.stars{display:flex;gap:6px;margin-bottom:14px}
+
+/* faq */
+.faq{max-width:880px}
+.faq h3{margin:0}
+.faq button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:18px 0;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;font:400 16px/1.4 Montserrat,sans-serif;text-transform:none;letter-spacing:.02em;text-align:left;cursor:pointer}
+.faq button svg{flex:none;transition:transform .2s ease}
+.faq button[aria-expanded=true] svg{transform:rotate(45deg)}
+.faq .ans{padding:14px 0 6px;color:var(--soft);max-width:68ch}
+
+/* consult */
+.quote-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);align-items:start}
+@media(max-width:940px){.quote-grid{grid-template-columns:minmax(0,1fr)}}
+.call-card{margin-top:26px;padding:26px;border-radius:8px;background:linear-gradient(#1f1f21,#1f1f21) padding-box,linear-gradient(160deg,#e9ebed,#6b7075 45%,#c9cdd1) border-box;border:1px solid transparent}
+.call-card .num{font:200 clamp(26px,3vw,34px)/1.1 Montserrat,sans-serif;letter-spacing:.06em;margin:4px 0 16px}
+.call-card .btn{width:100%}
+form.q{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+form.q .full{grid-column:1/-1}
+form.q h3{margin:0 0 4px}
+@media(max-width:580px){form.q{grid-template-columns:minmax(0,1fr)}}
+label,.lbl{display:block;font-weight:500;margin-bottom:6px}
+.req{color:var(--walnut)}
+input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;min-height:50px;font:16px/1.4 Montserrat,system-ui,sans-serif;padding:11px 13px;border:1px solid #8a8a8f;border-radius:4px;background:#161617;color:#f2f2f2}
+input:hover,select:hover,textarea:hover{border-color:#c9cdd1}
+textarea{min-height:120px;resize:vertical}
+[aria-invalid=true]{border-color:#ff8a80!important}
+.hint{font-size:14px;color:var(--soft);margin:4px 0 0}
+.radios{display:flex;flex-wrap:wrap;gap:10px}
+.radios label{display:flex;align-items:center;gap:10px;font-weight:500;border:1px solid #8a8a8f;border-radius:4px;padding:10px 16px;min-height:50px;cursor:pointer;margin:0}
+.radios input{width:20px;height:20px;accent-color:#c9cdd1}
+.radios label:has(input:checked){border-color:#fff;background:#2b2b2e}
+input[type=file]{font:15px Montserrat,sans-serif;color:var(--soft);max-width:100%}
+input[type=file]::file-selector-button{font:600 14px Montserrat,sans-serif;background:var(--steel);color:#111;border:1px solid #eef0f2;border-radius:4px;padding:10px 14px;margin-right:12px;cursor:pointer}
+.status{grid-column:1/-1;margin:0;font-weight:600}
+.status.ok{border:1px solid #c9cdd1;border-radius:4px;padding:12px 14px}
+.status.err{border:1px solid #ff8a80;border-radius:4px;padding:12px 14px;color:#ffb4ab}
+.contact-list{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:14px}
+.contact-list li{display:flex;gap:14px;align-items:flex-start}
+.contact-list svg{flex:none;margin-top:2px}
+
+/* footer */
+footer{background:var(--bg);padding:56px max(5vw,16px) 28px;position:relative}
+footer{border-top:1px solid #2c2c2e}
+footer .cols{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr));gap:32px}
+@media(max-width:800px){footer .cols{grid-template-columns:minmax(0,1fr)}}
+footer .flogo{width:200px;height:auto;margin-bottom:16px}
+footer h2{font:600 15px Montserrat,sans-serif;letter-spacing:.06em;color:#fff;margin-bottom:12px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+footer a{color:#dcdcdf;display:inline-block;padding:5px 0;text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+footer p{color:var(--soft)}
+.social{display:flex!important;flex-wrap:wrap;gap:10px!important;list-style:none;padding:0;margin:0}
+.social a,.social span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#b0b2b4 0%,#97999c 45%,#828487 100%);border:1px solid #5e6164;box-shadow:inset 0 -2px 4px rgba(0,0,0,.16),0 3px 8px rgba(0,0,0,.45);padding:0;transition:transform .2s ease}
+.social a:hover{transform:translateY(-2px)}
+.social span{opacity:.55}
+.social svg{width:20px;height:20px;fill:#151515}
+footer .legal{max-width:1240px;margin:32px auto 0;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.pause{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="top">
+  <div class="bar">
+    <a class="logo" href="#top" aria-label="Apex Tree Service, back to top">
+      <img class="mk" src="logo-mark.png" alt="" width="160" height="148">
+      <img class="wd" src="logo-word.png" alt="" width="360" height="98">
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav class="main" id="mainNav" aria-label="Main">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#check">Tree checker</a></li>
+        <li><a href="#crew">Our crew</a></li>
+        <li><a href="#area">Service area</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn metal-btn" href="tel:+17152095645" data-call><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z" fill="#111"/></svg><span class="call-lbl">Call for a consult</span><span class="sr">Call Apex Tree Service</span></a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="heroTitle">
+  <div class="hero-media">
+    <img id="heroImg" src="hero-forest.jpg" alt="" width="2000" height="1333">
+    <video id="heroVid" muted loop playsinline preload="none" aria-hidden="true" hidden></video>
+  </div>
+  <div class="hero-copy">
+    <div>
+    <h1 id="heroTitle" class="metal">Tree removal and tree care across Wisconsin.</h1>
+    <p class="lede">Call for a free consult. We look at the trees with you and give you a written price before any work starts.</p>
+    <div class="ctas">
+      <a class="btn metal-btn big" href="tel:+17152095645" data-call><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z" fill="#111"/></svg>Call for a free consult</a>
+      <a class="btn ghost big" href="#consult">Request a call back</a>
+    </div>
+    <ul class="hero-meta" aria-label="Credentials, to be confirmed">
+      <li>Fully insured</li>
+      <li><span class="ph">ISA Certified Arborist</span></li>
+      <li><span>Call (715) 209-5645</span></li>
+    </ul>
+    </div>
+    <img class="hero-logo" src="logo-cut.webp" alt="Apex Tree Service logo: a walnut tree trunk cross-section with a silver A cut into it" width="752" height="887">
+  </div>
+  <button class="pause" id="pauseBtn" type="button" aria-pressed="false">Pause motion</button>
+</section>
+
+<section class="aerial" aria-label="Why Apex">
+  <video class="band-vid" id="bandVid" src="hero-drone.mp4" poster="hero-poster.jpg" muted loop playsinline autoplay aria-hidden="true"></video>
+  <ul>
+    <li><strong class="metal">Free</strong><span class="l">on-site consult</span></li>
+    <li><strong class="metal">24/7</strong><span class="l">storm response</span></li>
+    <li><strong class="metal">Fully</strong><span class="l">insured</span></li>
+    <li><strong class="metal">Statewide</strong><span class="l">serving Wisconsin</span></li>
+  </ul>
+  <button class="pause band-pause" id="vidBtn" type="button" aria-pressed="false">Pause video</button>
+</section>
+
+<section class="band" id="services" aria-labelledby="svcT">
+  <div class="wrap">
+    <div class="head-row">
+      <div><h2 id="svcT" class="metal">Services</h2></div>
+      <p>Every job is priced in person after a free consult.</p>
+    </div>
+    <div class="grid3" id="svcGrid"></div>
+    <p class="note">Service list is a draft. Confirm which of these Apex offers and the page will be updated.</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="band alt" id="check" aria-labelledby="chkT">
+  <div class="wrap">
+    <h2 id="chkT" class="metal">Is my tree a problem?</h2>
+    <p class="lede">Check what you see to find out how soon to call.</p>
+    <div class="checker">
+      <fieldset>
+        <legend>What do you notice? Pick all that apply.</legend>
+        <div class="opts" id="opts"></div>
+      </fieldset>
+      <div class="result" id="result" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="process" aria-labelledby="prT">
+  <div class="wrap">
+    <h2 id="prT" class="metal">How it works</h2>
+    <ol class="steps">
+      <li><h3>Call</h3><p>Call us, or leave your number and we will call you back.</p></li>
+      <li><h3>Free consult</h3><p>We walk the property with you and look at the tree, the drop zone and access.</p></li>
+      <li><h3>Written quote</h3><p>One price in writing, what is included and the cleanup plan.</p></li>
+      <li><h3>Work and cleanup</h3><p>We cut, haul, rake and leave the property tidy.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band alt" id="crew" aria-labelledby="crewT">
+  <div class="wrap">
+    <div class="head-row">
+      <div><h2 id="crewT" class="metal">Our crew</h2></div>
+      <p>Photos, names and credentials to come.</p>
+    </div>
+    <div class="crew" id="crewGrid"></div>
+  </div>
+</section>
+
+<section class="band" id="area" aria-labelledby="areaT">
+  <div class="wrap">
+    <div class="box photo-box">
+      <h2 id="areaT" class="metal">Service area</h2>
+      <p class="area-big metal">Serving Wisconsin</p>
+      <p>Not sure if we cover your town? Call and ask. <span class="ph">confirm exact coverage</span></p>
+      <a class="btn metal-btn" href="tel:+17152095645" data-call>Call to check your area</a>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="faq" aria-labelledby="faqT">
+  <div class="wrap faq">
+    <h2 id="faqT" class="metal">Questions</h2>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<section class="band" id="consult" aria-labelledby="qT">
+  <div class="wrap quote-grid">
+    <div>
+      <h2 id="qT" class="metal">Book a free consult</h2>
+      <p class="lede">Call us, or leave your number and we will call you back.</p>
+      <div class="call-card">
+                <p class="num metal" style="margin-top:0">(715) 209-5645</p>
+        <a class="btn metal-btn big" href="tel:+17152095645" data-call><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z" fill="#111"/></svg>Call for a free consult</a>
+      </div>
+      <ul class="contact-list">
+        <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="#c9cdd1" stroke-width="1.5"/><path d="m4 7 8 6 8-6" stroke="#c9cdd1" stroke-width="1.5" fill="none"/></svg><span>Email: <a href="mailto:Apxtree@outlook.com">Apxtree@outlook.com</a></span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#c9cdd1" stroke-width="1.5"/><path d="M12 7v5l3 2" stroke="#c9cdd1" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg><span>Hours: <span class="ph">business hours</span></span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z" fill="none" stroke="#c9cdd1" stroke-width="1.5"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="#c9cdd1" stroke-width="1.5"/></svg><span>Serving Wisconsin</span></li>
+      </ul>
+    </div>
+    <form class="q" id="quoteForm" novalidate aria-labelledby="formT" aria-describedby="formNote">
+      <div class="full"><h3 id="formT">Request a call back</h3><p class="hint" id="formNote">Fields marked <span class="req">*</span> are required.</p></div>
+      <div><label for="fName">Full name <span class="req" aria-hidden="true">*</span></label><input type="text" id="fName" name="name" autocomplete="name" required aria-required="true"></div>
+      <div><label for="fPhone">Phone <span class="req" aria-hidden="true">*</span></label><input type="tel" id="fPhone" name="phone" autocomplete="tel" required aria-required="true"></div>
+      <div><label for="fAddr">Job address or ZIP <span class="req" aria-hidden="true">*</span></label><input type="text" id="fAddr" name="address" autocomplete="street-address" required aria-required="true"></div>
+      <div><label for="fTime">Best time to call</label><select id="fTime" name="time"><option>Any time</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div>
+      <div class="full"><label for="fSvc">What do you need?</label><select id="fSvc" name="service"></select></div>
+      <fieldset class="full">
+        <legend class="lbl" style="font-size:17px;margin-bottom:8px">How soon?</legend>
+        <div class="radios">
+          <label><input type="radio" name="when" id="wE" value="Emergency"> Emergency</label>
+          <label><input type="radio" name="when" id="wS" value="Within 2 weeks"> Within 2 weeks</label>
+          <label><input type="radio" name="when" id="wF" value="Flexible" checked> Flexible</label>
+        </div>
+      </fieldset>
+      <div class="full"><label for="fMsg">Anything we should know? (optional)</label>
+        <textarea id="fMsg" name="message" aria-describedby="msgHint"></textarea>
+        <p class="hint" id="msgHint">Type of tree if you know it, rough height, and anything nearby like a house, fence or power lines.</p></div>
+      <div class="full"><label for="fPhotos">Photos (optional)</label>
+        <input type="file" id="fPhotos" name="photos" accept="image/*" multiple aria-describedby="photoHint">
+        <p class="hint" id="photoHint">A wide shot of the whole tree helps us prepare for the consult.</p></div>
+      <p class="status" id="formStatus" role="status" aria-live="polite"></p>
+      <div class="full"><button class="btn metal-btn big" type="submit" style="width:100%">Request a call back</button></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="cols">
+    <div>
+      <img class="flogo" src="logo-cut.webp" alt="Apex Tree Service" width="752" height="887">
+      <p>Serving Wisconsin<br>(715) 209-5645<br><a href="mailto:Apxtree@outlook.com" style="color:var(--walnut)">Apxtree@outlook.com</a></p>
+      <p><span class="ph">License or registration number</span></p>
+      <h2 style="margin-top:22px">Follow Apex</h2>
+      <ul class="social" id="social" aria-label="Social media"></ul>
+    </div>
+    <div>
+      <h2>Services</h2>
+      <ul id="footSvc"></ul>
+    </div>
+    <div>
+      <h2>Company</h2>
+      <ul>
+        <li><a href="#crew">Our crew</a></li>
+        <li><a href="#area">Service area</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#consult">Free consult</a></li>
+        <li><a href="https://www.treesaregood.org/findanarborist/verify" target="_blank" rel="noopener">Verify an ISA arborist<span class="sr"> (opens in a new tab)</span></a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="legal">© <span id="yr"></span> Apex Tree Service. Design preview: dashed boxes mark details still needed. Forest photos and drone clip from <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels<span class="sr"> (opens in a new tab)</span></a>, to be replaced with Apex footage.</p>
+</footer>
+
+<script>
+{
+/* SETUP: put the business phone here, for example "(555) 123-4567", and the drone clip file name, for example "hero-drone.mp4". */
+const PHONE="(715) 209-5645";
+const HERO_VIDEO="";
+const $=id=>document.getElementById(id);
+
+/* phone: every [data-call] link dials once PHONE is set; until then they scroll to the consult section */
+if(PHONE){
+  const tel="tel:"+PHONE.replace(/[^\d+]/g,"");
+  document.querySelectorAll("[data-call]").forEach(a=>a.href=tel);
+  document.querySelectorAll("[data-phone-text]").forEach(el=>el.textContent=PHONE);
+}
+
+const ico=(p,i)=>`<svg width="60" height="60" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecc08e"/><stop offset="1" stop-color="#b97b47"/></linearGradient></defs><g fill="none" stroke="url(#g${i})" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${p}</g></svg>`;
+const svcs=[
+  {k:"removal",t:"Tree removal",d:"Dead, dying or too-close trees taken down in sections, even in tight spaces.",i:'<rect x="5" y="17" width="16" height="17" rx="3"/><path d="M8 17c0-7 10-7 10 0"/><path d="M5 23H2v8h3"/><circle cx="11" cy="27" r="2.5"/><path d="M21 21h20a4.5 4.5 0 0 1 0 9H21"/><path d="M23 21l1.5-2.5L26 21l1.5-2.5L29 21l1.5-2.5L32 21l1.5-2.5L35 21l1.5-2.5L38 21l1.5-2.5L41 21"/><path d="M23 30l1.5 2.5L26 30l1.5 2.5L29 30l1.5 2.5L32 30l1.5 2.5L35 30l1.5 2.5L38 30l1.5 2.5L41 30"/>'},
+  {k:"trimming",t:"Pruning and shaping",d:"Roof and line clearance, crown thinning and structural pruning for long-term health.",i:'<circle cx="13" cy="36" r="5"/><circle cx="25" cy="38" r="5"/><path d="M16.5 32.5 38 8c2 4 0 8-4 11L22 33.5"/><path d="M21 34 14 12c4 0 7 3 8 7l3 9"/>'},
+  {k:"storm",t:"Emergency storm work",d:"Fallen trees and hanging limbs cleared from homes, vehicles and driveways.",i:'<path d="M28 4 12 27h11l-4 17 18-25H26z"/>'},
+  {k:"stump",t:"Stump grinding",d:"Stumps ground below grade so you can replant, sod or build.",i:'<path d="M24 3.5c6 0 10 2.5 14 6.5s6.5 9 6 14.5-2.5 10-6.5 13.5-9 6-14 5.5-10-2-13.5-6S4 28.5 4 23.5 6 13 10 9s8-5.5 14-5.5z" stroke-width="2"/><path d="M24 9c4.5 0 7.5 2 10 4.5s4.5 6.5 4 10.5-2 7.5-5 10-6.5 4-10.5 3.5-7-1.5-9.5-4.5S9.5 27 9.5 23s1.5-7.5 4.5-10.5S19.5 9 24 9z"/><path d="M24 14.5c3 0 5 1.5 6.5 3.5s2.5 4.5 2 7-2 4.5-4 6-4.5 2-7 1.5-4.5-2-5.5-4-1.5-4.5-1-6.5 1.5-4.5 3.5-6 3.5-1.5 5.5-1.5z"/><circle cx="24" cy="24" r="4"/><circle cx="24" cy="24" r="0.8" fill="#d9a273"/><path d="M26 3.8l-1.5 6 1 4-1.5 5"/>'},
+  {k:"health",t:"Tree health care",d:"Assessments for disease, pests and structure, with a plan to save the tree when possible.",i:'<path d="M10 38C10 20 22 10 38 10c0 18-10 28-28 28z"/><path d="M10 38 30 18"/><path d="M19 29l-1-7M24 24l-1-6M24 24l6 1M19 29l6 1"/>'},
+  {k:"clearing",t:"Lot and brush clearing",d:"Overgrowth, saplings and debris cleared for building, fire safety or views.",i:'<path d="M14 6 6 22h16z"/><path d="M14 14 4 32h20z"/><path d="M14 32v8"/><path d="M34 14l-6 12h12z"/><path d="M34 20l-8 14h16z"/><path d="M34 34v6"/><path d="M2 40h44"/>'}
+];
+$("svcGrid").innerHTML=svcs.map((s,i)=>`<article class="card">${ico(s.i,i)}<h3>${s.t}</h3><p>${s.d}</p><a class="btn ti" href="#consult" data-svc="${s.k}">Book a free consult<span class="sr"> for ${s.t.toLowerCase()}</span></a></article>`).join("");
+$("fSvc").innerHTML='<option value="">Not sure yet</option>'+svcs.map(s=>`<option value="${s.k}">${s.t}</option>`).join("");
+$("footSvc").innerHTML=svcs.map(s=>`<li><a href="#services">${s.t}</a></li>`).join("");
+$("yr").textContent=new Date().getFullYear();
+
+/* social icons: paste each profile URL into url. Icons without a URL show dimmed until linked. Paths from Simple Icons (CC0). */
+const socials=[{"k": "facebook", "n": "Facebook", "url": "", "d": "M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"}, {"k": "instagram", "n": "Instagram", "url": "", "d": "M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"}, {"k": "tiktok", "n": "TikTok", "url": "", "d": "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"}, {"k": "youtube", "n": "YouTube", "url": "", "d": "M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"}, {"k": "google", "n": "Google Business Profile", "url": "", "d": "M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"}, {"k": "nextdoor", "n": "Nextdoor", "url": "", "d": "M14.65 9.997a.069.069 0 0 0-.07.069v1.415c-.123-.177-.42-.37-.805-.37-.745 0-1.316.659-1.316 1.445 0 .787.571 1.447 1.316 1.447.386 0 .682-.194.806-.372v.221c0 .05.04.09.09.09h.607a.07.07 0 0 0 .07-.07v-3.806a.069.069 0 0 0-.07-.069zm-3.913.404a.07.07 0 0 0-.069.07c0 .779.064.7-.504.7a.09.09 0 0 0-.09.09v.486c0 .05.04.089.09.089h.504v1.136c0 .676.476 1.003 1.07 1.003.183 0 .32-.017.434-.046a.07.07 0 0 0 .052-.067v-.526a.07.07 0 0 0-.086-.066.984.984 0 0 1-.227.023c-.33 0-.476-.133-.476-.47v-.987h.608a.07.07 0 0 0 .07-.069v-.527a.069.069 0 0 0-.07-.069h-.608v-.701a.069.069 0 0 0-.069-.07zm-8.396.676c-.516 0-.955.236-1.201.598-.02.03-.055.095-.102.095-.226.002-.24-.276-.247-.524a.07.07 0 0 0-.069-.066l-.653-.004a.07.07 0 0 0-.069.07c.014.606.126 1.018.86 1.181.04.01.068.045.068.087v1.36c0 .037.03.068.069.068h.634a.07.07 0 0 0 .069-.07V12.47c0-.312.221-.667.64-.667.4 0 .642.355.642.667v1.404c0 .038.03.069.069.069h.634a.07.07 0 0 0 .069-.07v-1.508c0-.72-.616-1.287-1.413-1.287zm3.207.033c-.851 0-1.472.626-1.472 1.446 0 .876.65 1.431 1.483 1.447.655.012 1.09-.363 1.194-.494a.068.068 0 0 0-.015-.097l-.435-.34c-.047-.047-.084-.021-.112.001-.07.057-.203.22-.626.237-.37.015-.7-.205-.745-.576h2.03a.07.07 0 0 0 .069-.065c.006-.082.006-.142.006-.196 0-.897-.644-1.363-1.377-1.363zm11.652 0c-.812 0-1.472.637-1.472 1.446 0 .81.66 1.447 1.472 1.447.812 0 1.472-.638 1.472-1.447s-.66-1.446-1.472-1.446zm3.229 0c-.812 0-1.472.637-1.472 1.446 0 .81.66 1.447 1.472 1.447.812 0 1.472-.638 1.472-1.447s-.66-1.446-1.472-1.446zm3.314.028a.745.745 0 0 0-.695.476v-.374a.069.069 0 0 0-.069-.069h-.628a.069.069 0 0 0-.07.07v2.632a.07.07 0 0 0 .07.069h.628a.07.07 0 0 0 .07-.07v-1.255c0-.454.24-.737.604-.737.092 0 .175.013.26.035A.069.069 0 0 0 24 11.85v-.624a.07.07 0 0 0-.056-.068.938.938 0 0 0-.201-.02zm-16.666.033a.069.069 0 0 0-.058.108l.88 1.305L7 13.832a.07.07 0 0 0 .056.11h.745a.068.068 0 0 0 .056-.03l.564-.79.563.79a.069.069 0 0 0 .056.03h.74a.069.069 0 0 0 .057-.11l-.899-1.248.88-1.305a.069.069 0 0 0-.058-.108h-.738a.07.07 0 0 0-.058.03l-.548.818-.549-.817a.07.07 0 0 0-.057-.03zm-1.552.565c.286 0 .566.155.633.482h-1.31c.073-.338.392-.482.677-.482zm8.412.067c.42 0 .705.321.705.753 0 .433-.285.754-.705.754s-.705-.321-.705-.754c0-.432.285-.753.705-.753zm3.263.016c.403 0 .694.31.694.737s-.291.737-.694.737c-.403 0-.7-.31-.7-.737 0-.426.297-.737.7-.737zm3.229 0c.403 0 .694.31.694.737s-.291.737-.694.737c-.403 0-.7-.31-.7-.737 0-.426.297-.737.7-.737z"}, {"k": "x", "n": "X", "url": "", "d": "M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"}];
+$("social").innerHTML=socials.map(x=>{const svg=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x.d}"/></svg>`;return x.url?`<li><a href="${x.url}" target="_blank" rel="noopener" aria-label="${x.n} (opens in a new tab)">${svg}</a></li>`:`<li><span role="img" aria-label="${x.n}, link coming soon">${svg}</span></li>`}).join("");
+
+/* hero video and motion */
+const hero=document.querySelector(".hero"),vid=$("heroVid"),pb=$("pauseBtn");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(HERO_VIDEO&&!reduce){vid.src=HERO_VIDEO;vid.poster="hero-forest.jpg";vid.hidden=false;$("heroImg").hidden=true;vid.play().catch(()=>{});}
+pb.addEventListener("click",()=>{
+  const p=pb.getAttribute("aria-pressed")==="true";
+  pb.setAttribute("aria-pressed",String(!p));pb.textContent=p?"Pause motion":"Play motion";
+  hero.classList.toggle("paused",!p);
+  if(!vid.hidden){p?vid.play().catch(()=>{}):vid.pause()}
+});
+
+/* info band video */
+const bv=$("bandVid"),vb=$("vidBtn");
+if(reduce){bv.removeAttribute("autoplay");bv.pause();vb.hidden=true;}
+vb.addEventListener("click",()=>{const p=!bv.paused;p?bv.pause():bv.play().catch(()=>{});vb.setAttribute("aria-pressed",String(p));vb.textContent=p?"Play video":"Pause video"});
+
+/* tree checker */
+const signs=[
+  {id:"c1",t:"A branch or tree is touching or near power lines",lvl:3,svc:"storm",tip:"Stay at least 10 feet away, and much farther if a line is on the ground. Call your electric utility first. Only line-clearance qualified crews can work near energized lines."},
+  {id:"c2",t:"A tree or big limb fell on the house, a car or the driveway",lvl:3,svc:"storm",tip:"Keep people out of the area. Do not try to cut it yourself."},
+  {id:"c3",t:"Broken limbs are hanging in the canopy",lvl:2,svc:"trimming",tip:"Hanging limbs can drop without warning. Keep people and pets out from under them."},
+  {id:"c4",t:"The tree started leaning, or soil is lifting at the base",lvl:2,svc:"removal",tip:"A new lean or heaving soil can mean root failure. Get it looked at soon."},
+  {id:"c5",t:"There are cracks or splits in the trunk",lvl:2,svc:"removal",tip:"Splits can widen under wind or snow load."},
+  {id:"c6",t:"Mushrooms or shelf fungus growing at the base or on the trunk",lvl:1,svc:"health",tip:"Fungus can be a sign of internal decay. An arborist can check how much wood is sound."},
+  {id:"c7",t:"Lots of dead branches or a thinning canopy",lvl:1,svc:"health",tip:"This can point to disease, pests or root stress."},
+  {id:"c8",t:"Branches rubbing the roof or hanging over the house",lvl:1,svc:"trimming",tip:"Clearance pruning protects shingles and gutters."},
+  {id:"c9",t:"An old stump is in the way",lvl:0,svc:"stump",tip:"Grinding lets you replant or reuse the space."}
+];
+$("opts").innerHTML=signs.map(s=>`<label class="opt" for="${s.id}"><input type="checkbox" id="${s.id}" value="${s.id}"><span>${s.t}</span></label>`).join("");
+const levels=[
+  {c:"p",h:"Plan ahead",w:"Book a consult when it suits you."},
+  {c:"p",h:"Schedule a consult",w:"Worth a look in the next few weeks."},
+  {c:"s",h:"Call soon",w:"Get it checked within days, not weeks."},
+  {c:"e",h:"Emergency",w:"Act now. Safety first."}
+];
+const urg=["wF","wF","wS","wE"];
+const callHref=()=>document.querySelector("[data-call]").getAttribute("href");
+function draw(){
+  const on=signs.filter(s=>$(s.id).checked),r=$("result");
+  if(!on.length){r.innerHTML='<span class="lvl p">Waiting for your answers</span><h3>Pick what you see</h3><p style="color:var(--soft)">Your result shows up here. This is a quick guide, not an inspection.</p>';return;}
+  const top=Math.max(...on.map(s=>s.lvl)),L=levels[top],main=on.find(s=>s.lvl===top);
+  const svcName=svcs.find(s=>s.k===main.svc).t;
+  r.innerHTML=`<span class="lvl ${L.c}">${L.h}</span><h3>${L.w}</h3><ul>${on.map(s=>`<li>${s.tip}</li>`).join("")}</ul><p>Best fit: <strong>${svcName}</strong></p>${top===3?'<p><strong>If anyone is hurt or a line is down and sparking, call 911.</strong></p>':''}<div class="acts"><a class="btn metal-btn" href="${callHref()}">Call Apex</a><button class="btn ghost" type="button" id="useRes">Request a call back</button></div><p class="fine">A quick guide only. A certified arborist should inspect any tree you are worried about.</p>`;
+  $("useRes").addEventListener("click",()=>{
+    $("fSvc").value=main.svc;$(urg[top]).checked=true;
+    const m=$("fMsg");if(!m.value)m.value="From the tree checker: "+on.map(s=>s.t.toLowerCase()).join("; ")+".";
+    $("consult").scrollIntoView();$("fName").focus({preventScroll:true});
+  });
+}
+$("opts").addEventListener("change",draw);draw();
+$("svcGrid").addEventListener("click",e=>{const a=e.target.closest("a[data-svc]");if(a)$("fSvc").value=a.dataset.svc});
+
+/* crew */
+const crew=[
+  {r:"Owner and lead arborist",tags:["Certification","Years climbing"]},
+  {r:"Crew lead",tags:["Certification","Specialty"]},
+  {r:"Climber",tags:["Certification","Specialty"]}
+];
+$("crewGrid").innerHTML=crew.map(c=>`<article class="person"><div class="photo" role="img" aria-label="Photo placeholder for ${c.r.toLowerCase()}">Crew photo goes here</div><div class="t"><h3><span class="ph">Name</span></h3><p>${c.r}</p><ul class="tags" aria-label="Credentials to add">${c.tags.map(t=>`<li>${t}</li>`).join("")}</ul></div></article>`).join("");
+
+/* faq */
+const faq=[
+  ["How much does tree work cost?","Every tree and property is different. Size, access, what is underneath and cleanup all change the price, so we do not post a price list. Call for a free consult and you will get a written price before any work starts."],
+  ["Is the consult really free?","Yes. We come out, look at the job with you and give you a written price. You decide with no pressure."],
+  ["Do you clean up after?","Yes. Brush is chipped and hauled, wood is cut and either removed or stacked for you, and the area is raked."],
+  ["Do I need a permit to remove a tree?","Sometimes. Many cities protect certain species or large trees. We can tell you what your city requires before work starts."],
+  ["Who handles trees near power lines?","Your electric utility usually handles branches on or near the lines that feed the street. We coordinate with them for anything close to service lines."],
+  ["Are you insured?","Yes. Apex Tree Service is fully insured. Ask about coverage details at your consult."]
+];
+$("faqList").innerHTML=faq.map((f,i)=>`<h3><button type="button" aria-expanded="false" aria-controls="fa${i}" id="fq${i}">${f[0]}<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="#c9cdd1" stroke-width="2" stroke-linecap="round"/></svg></button></h3><div class="ans" id="fa${i}" role="region" aria-labelledby="fq${i}" hidden><p>${f[1]}</p></div>`).join("");
+$("faqList").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const o=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",String(!o));$(b.getAttribute("aria-controls")).hidden=o});
+
+/* mobile menu */
+const mb=$("menuBtn"),nv=$("mainNav");
+mb.addEventListener("click",()=>{const o=mb.getAttribute("aria-expanded")==="true";mb.setAttribute("aria-expanded",String(!o));nv.classList.toggle("open",!o)});
+nv.addEventListener("click",e=>{if(e.target.closest("a")){mb.setAttribute("aria-expanded","false");nv.classList.remove("open")}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nv.classList.contains("open")){mb.click();mb.focus()}});
+
+/* call-back form */
+$("quoteForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const f=e.target,st=$("formStatus");
+  const req=[...f.querySelectorAll("[required]")],bad=req.filter(x=>!x.value.trim());
+  req.forEach(x=>x.setAttribute("aria-invalid",bad.includes(x)?"true":"false"));
+  if(bad.length){st.className="status err";st.textContent="Please fill in: "+bad.map(x=>x.labels[0].childNodes[0].textContent.trim()).join(", ")+".";bad[0].focus();return}
+  const v=id=>$(id).value.trim(),when=f.querySelector('input[name=when]:checked').value,svc=$("fSvc").selectedOptions[0].text;
+  const body=["Name: "+v("fName"),"Phone: "+v("fPhone"),"Job address or ZIP: "+v("fAddr"),"Best time to call: "+v("fTime"),"Service: "+svc,"How soon: "+when,"","Notes: "+v("fMsg")].join("\n");
+  const href="mailto:Apxtree@outlook.com?subject="+encodeURIComponent("Call-back request: "+v("fName"))+"&body="+encodeURIComponent(body);
+  st.className="status ok";st.textContent="";
+  const a=document.createElement("a");a.href=href;a.className="btn metal-btn";a.textContent="Send this request by email";
+  const t=document.createElement("p");t.style.margin="0 0 12px";t.textContent="Almost done. Tap below to send your request from your email app to Apxtree@outlook.com. Photos can be attached there. Or call (715) 209-5645.";
+  st.append(t,a);
+});
+}
+</script>
+<script>
+(function(){
+  var id="apex-tree-service";
+  function send(){parent.postMessage({id:id,height:document.documentElement.scrollHeight},"*");}
+  window.addEventListener("load",send);
+  window.addEventListener("resize",send);
+  if("ResizeObserver" in window){var apexRO=new ResizeObserver(send);apexRO.observe(document.body);}
+})();
+</script>
+</body>
+</html>
