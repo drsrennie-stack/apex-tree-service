@@ -57,6 +57,7 @@ input[type=radio]:checked{background:radial-gradient(circle,var(--walnut) 0 5px,
 .saved{font-size:13px;color:var(--soft);margin-top:10px;min-height:1.2em}
 pre{white-space:pre-wrap;background:#161617;border:1px solid var(--line);border-radius:6px;padding:16px;font:14px/1.6 Montserrat,sans-serif;max-height:420px;overflow:auto}
 .done-acts{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+@media print{header,.prog,.nav,.saved,.done-acts,#copyMsg,.skip{display:none!important}body{background:#fff!important;color:#000!important}details summary{display:none}pre{white-space:pre-wrap;color:#000;background:#fff;border:0;max-height:none;overflow:visible}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -77,7 +78,9 @@ pre{white-space:pre-wrap;background:#161617;border:1px solid var(--line);border-
 {
 /* ===== SETTINGS: change these for each business ===== */
 const BUSINESS="Apex Tree Service";          // shown in the email subject
-const SEND_TO="dr.srennie@gmail.com";        // where answers are emailed (after FormSubmit activation you can paste the random alias here instead)
+const SEND_TO="dr.srennie@gmail.com";        // shown on the "Send by email instead" fallback button
+const INBOX="https://script.google.com/macros/s/AKfycby1D3sIlCUNMcrcFItGK80NB7Dg-X0vGKuzpxNRil2tCejVzR7WKbMnldZZKb3ltMBYBA/exec"; // Review Inbox: saves answers to Sharilyn's Google Sheet and emails her
+const PAGE="apex-website-questions";         // name of this form in the Review Inbox
 const YOUR_NAME="Sharilyn";                  // shown on the buttons
 const KEY="apex-questions-v1";               // change per business so saved answers never mix
 /* ===================================================== */
@@ -164,11 +167,13 @@ function render(){
   if(s.intro){
     st.innerHTML=`<h1>Apex Tree Service website questions</h1><p class="lede">About 10 minutes. One short section per screen.</p><div class="card"><p>These answers make sure everything on the Apex website is accurate.</p><ul><li>Sections marked <span class="tag">Needed</span> are the ones the site needs. The rest can wait.</li><li>Short answers are fine. “Not sure” is better than a guess.</li><li>Your answers save on this device as you go, so you can stop and come back on the same phone or computer.</li><li>When you tap Finish, your answers are sent to ${YOUR_NAME} automatically. Nothing else to do.</li></ul><p style="margin:0;color:var(--soft)">Already confirmed: phone (715) 209-5645, email Apxtree@outlook.com, fully insured, serving Wisconsin, 24/7 storm response, free on-site consults.</p></div>`;
   }else if(s.review){
-    st.innerHTML=`<h1 id="doneH">${sent?"Thank you":"Sending your answers"}</h1><p class="lede" id="doneMsg" role="status" aria-live="polite">${sent?"Your answers reached "+YOUR_NAME+". You're all done.":"One moment…"}</p><div class="done-acts" id="doneActs" hidden><button class="btn metal" type="button" id="retry">Try sending again</button><a class="btn ghost" id="mail" href="#">Send by email instead</a><button class="btn ghost" type="button" id="copy">Copy my answers</button></div><p id="copyMsg" role="status" aria-live="polite" style="min-height:1.4em"></p><details><summary style="cursor:pointer;color:var(--soft)">See my answers</summary><pre id="sum" tabindex="0" aria-label="Your answers"></pre></details>`;
+    st.innerHTML=`<h1 id="doneH">${sent?"Thank you":"Sending your answers"}</h1><p class="lede" id="doneMsg" role="status" aria-live="polite">${sent?"Your answers reached "+YOUR_NAME+". You're all done.":"One moment…"}</p><div class="done-acts" id="doneActs" hidden><button class="btn metal" type="button" id="retry">Try sending again</button><a class="btn ghost" id="mail" href="#">Send by email instead</a><button class="btn ghost" type="button" id="copy">Copy my answers</button><button class="btn ghost" type="button" id="pdf">Save as PDF</button></div><p id="copyMsg" role="status" aria-live="polite" style="min-height:1.4em"></p><details><summary style="cursor:pointer;color:var(--soft)">See my answers</summary><pre id="sum" tabindex="0" aria-label="Your answers"></pre></details>`;
     $("sum").textContent=summary();
     $("mail").href="mailto:"+SEND_TO+"?subject="+encodeURIComponent(BUSINESS+" answers")+"&body="+encodeURIComponent(summary());
     $("copy").addEventListener("click",()=>{navigator.clipboard.writeText(summary()).then(()=>$("copyMsg").textContent="Copied. Paste it into a text or email to "+YOUR_NAME+".",()=>{$("copyMsg").textContent="Copy didn't work here. Open See my answers, select the text and copy it."})});
     $("retry").addEventListener("click",sendAnswers);
+    $("pdf").addEventListener("click",()=>{document.querySelector("#stage details").open=true;window.print()});
+    if(sent){$("doneActs").hidden=false;$("retry").hidden=true}
     if(!sent)sendAnswers();
   }else{
     st.innerHTML=`<h2>${s.t}${s.need?'<span class="tag">Needed</span>':'<span class="tag">Optional</span>'}</h2>${s.lead?`<p class="lede">${s.lead}</p>`:'<p class="lede"></p>'}<div class="card">${s.q.map(field).join("")}</div>`;
@@ -187,18 +192,14 @@ function sendAnswers(){
   if(sending)return;sending=true;
   const msg=$("doneMsg"),acts=$("doneActs");
   msg.textContent="Sending your answers to "+YOUR_NAME+"…";acts.hidden=true;
-  const fd=new FormData();
-  fd.append("_subject",BUSINESS+" answers");
-  fd.append("_template","table");
-  fd.append("_captcha","false");
-  fd.append("Business",BUSINESS);
-  steps.forEach(s=>{if(!s.q)return;s.q.forEach(q=>{let v=data[q.id];if(Array.isArray(v))v=v.join(", ");fd.append(s.t+": "+q.l.replace(/\.$/,""),v&&String(v).trim()?v:"(blank)")})});
-  fd.append("All answers (plain text)",summary());
-  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),20000);
-  fetch("https://formsubmit.co/ajax/"+SEND_TO,{method:"POST",headers:{Accept:"application/json"},body:fd,signal:ctl.signal})
-   .then(r=>r.json().then(j=>{if(!r.ok||String(j.success)!=="true")throw new Error(j.message||"failed")}))
-   .then(()=>{sent=true;save();$("doneH").textContent="Thank you";msg.textContent="Your answers reached "+YOUR_NAME+". You're all done.";})
-   .catch(()=>{$("doneH").textContent="Almost done";msg.textContent="Your answers are safe on this device, but they didn't send. Check your internet and tap Try sending again. If it still won't go, tap Send by email instead.";acts.hidden=false;})
+  const items=[];
+  steps.forEach(s=>{if(!s.q)return;s.q.forEach(q=>{let v=data[q.id];if(Array.isArray(v))v=v.join(", ");items.push({id:q.id,date:s.t,title:q.l.replace(/\.$/,""),choice:"",notes:v&&String(v).trim()?String(v):""})})});
+  const body=JSON.stringify({kind:"form",business:BUSINESS,page:PAGE,pageTitle:"Website questions",reviewer:data.owner&&data.owner.trim()?data.owner.trim():BUSINESS,overall:"",items,website:"",link:location.href.split("#")[0]});
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),25000);
+  fetch(INBOX,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body,signal:ctl.signal})
+   .then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.error||"failed")})
+   .then(()=>{sent=true;save();$("doneH").textContent="Thank you";msg.textContent="Your answers reached "+YOUR_NAME+". You're all done. You can copy or save a PDF of your answers below.";acts.hidden=false;$("retry").hidden=true;})
+   .catch(()=>{$("doneH").textContent="Almost done";msg.textContent="Your answers are safe on this device, but they didn't send. Check your internet and tap Try sending again. If it still won't go, tap Send by email instead.";acts.hidden=false;$("retry").hidden=false;})
    .finally(()=>{clearTimeout(timer);sending=false;});
 }
 $("stage").addEventListener("input",e=>{
