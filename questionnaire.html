@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apex website questions</title>
+<meta name="claude:search" content="A short step-by-step questionnaire for a tree service owner to fill in details for his website: business basics, service area, services, insurance, how jobs work, crew, links and a final review with a copy button. Dark charcoal page with silver buttons and walnut-gold tick boxes. Similar to an onboarding intake form.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1b1b1c;--panel:#222224;--line:#3a3a3d;--ink:#f2f2f2;--soft:#b9b9bc;--walnut:#d9a273;
+--steel:linear-gradient(100deg,#a9a8a6 0%,#c4c3c1 22%,#e6e4e3 52%,#f2f1f0 60%,#d8d7d5 82%,#b9b8b6 100%)}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif}
+.skip{position:absolute;left:12px;top:-80px;background:#fff;color:#111;padding:10px 16px;border-radius:4px;z-index:9}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:4px}
+header{border-bottom:1px solid #2c2c2e;padding:16px max(5vw,16px);display:flex;align-items:center;gap:14px}
+header b{font-weight:400;letter-spacing:.3em;font-size:15px}
+header span{color:var(--soft);font-size:14px;letter-spacing:.08em}
+main{max-width:760px;margin:0 auto;padding:28px max(5vw,16px) 60px}
+h1{font-weight:300;text-transform:uppercase;letter-spacing:.14em;font-size:clamp(20px,3vw,26px);line-height:1.35;margin:0 0 6px}
+h2{font-weight:300;text-transform:uppercase;letter-spacing:.14em;font-size:20px;margin:0 0 6px}
+.lede{color:var(--soft);margin:0 0 22px}
+.prog{display:flex;align-items:center;gap:12px;margin:8px 0 26px}
+.bar{flex:1;height:6px;background:#2c2c2e;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--walnut);width:0;transition:width .3s ease}
+.prog span{font-size:14px;color:var(--soft);white-space:nowrap}
+.tag{display:inline-block;font-size:13px;color:var(--walnut);border:1px solid rgba(217,162,115,.5);border-radius:3px;padding:1px 8px;margin-left:8px;vertical-align:middle;letter-spacing:.04em;text-transform:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:clamp(18px,3vw,28px)}
+.q{margin-bottom:18px}
+.q:last-child{margin-bottom:0}
+label.t{display:block;font-weight:500;margin-bottom:6px}
+input[type=text],textarea{width:100%;min-height:48px;font:16px/1.4 Montserrat,sans-serif;padding:11px 13px;border:1px solid #8a8a8f;border-radius:4px;background:#161617;color:#f2f2f2}
+textarea{min-height:90px;resize:vertical}
+.hint{font-size:14px;color:var(--soft);margin:4px 0 0}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{font-weight:500;margin-bottom:8px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:flex;align-items:center;gap:8px;border:1px solid #8a8a8f;border-radius:4px;padding:10px 14px;min-height:46px;cursor:pointer}
+.chips label:has(input:checked){border-color:var(--walnut);background:rgba(217,162,115,.10)}
+.ticks{display:grid;gap:8px}
+.ticks label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid rgba(217,162,115,.4);border-radius:6px;cursor:pointer;min-height:48px}
+.ticks label:has(input:checked){border-color:var(--walnut);background:rgba(217,162,115,.10)}
+input[type=checkbox],input[type=radio]{appearance:none;-webkit-appearance:none;width:22px;height:22px;flex:none;margin:1px 0 0;border:1.5px solid var(--walnut);background:transparent;cursor:pointer}
+input[type=checkbox]{border-radius:4px}
+input[type=radio]{border-radius:50%}
+input[type=checkbox]:checked{background:var(--walnut) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23151515' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+input[type=radio]:checked{background:radial-gradient(circle,var(--walnut) 0 5px,transparent 6px)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border-radius:4px;font:500 14px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border:1px solid transparent}
+.btn.metal{background:var(--steel);color:#111;border-color:#7a7b79;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 0 rgba(0,0,0,.2),0 4px 10px rgba(0,0,0,.5)}
+.btn.ghost{background:transparent;color:#f2f2f2;border-color:#a9afb4}
+.btn[disabled]{opacity:.4;cursor:default}
+.saved{font-size:13px;color:var(--soft);margin-top:10px;min-height:1.2em}
+pre{white-space:pre-wrap;background:#161617;border:1px solid var(--line);border-radius:6px;padding:16px;font:14px/1.6 Montserrat,sans-serif;max-height:420px;overflow:auto}
+.done-acts{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the questions</a>
+<header><b>APEX</b><span>Tree Service website questions</span></header>
+<main id="main">
+  <div class="prog"><div class="bar" aria-hidden="true"><i id="barFill"></i></div><span id="stepLbl" aria-live="polite"></span></div>
+  <section id="stage" aria-live="polite"></section>
+  <div class="nav">
+    <button class="btn ghost" type="button" id="back">Back</button>
+    <button class="btn metal" type="button" id="next">Next</button>
+  </div>
+  <p class="saved" id="saved"></p>
+</main>
+
+<script>
+{
+/* ===== SETTINGS: change these for each business ===== */
+const BUSINESS="Apex Tree Service";          // shown in the email subject
+const SEND_TO="dr.srennie@gmail.com";        // where answers are emailed (after FormSubmit activation you can paste the random alias here instead)
+const YOUR_NAME="Sharilyn";                  // shown on the buttons
+const KEY="apex-questions-v1";               // change per business so saved answers never mix
+/* ===================================================== */
+const steps=[
+ {t:"Welcome",intro:true},
+ {t:"Business basics",need:true,q:[
+  {id:"owner",type:"text",l:"Your name, as it should appear on the site"},
+  {id:"bizname",type:"text",l:"Official business name",h:"Apex Tree Service, or an LLC name?"},
+  {id:"town",type:"text",l:"Town the business is based in",h:"Shown as “Based in ___”. Never a street address."},
+  {id:"years",type:"text",l:"Years you personally have worked in tree care",h:"Experience before Apex counts."},
+  {id:"hours",type:"text",l:"Business hours"},
+  {id:"text",type:"radio",l:"Can customers text your phone number?",o:["Yes","No"]},
+  {id:"who",type:"check",l:"Who do you work for?",o:["Homeowners","Businesses","Farms","Towns and cities"]}
+ ]},
+ {t:"Service area",need:true,q:[
+  {id:"area",type:"radio",l:"Where do you work?",o:["All of Wisconsin","Central, northern and southern Wisconsin","Mostly near home base"]},
+  {id:"places",type:"area",l:"Main cities or counties to list",h:"These help people find you on Google."},
+  {id:"travel",type:"text",l:"Any travel limit or travel fee?"},
+  {id:"states",type:"check",l:"Do you also work in a nearby state?",o:["Minnesota","Michigan","Iowa","Illinois","No"]}
+ ]},
+ {t:"Services",need:true,q:[
+  {id:"services",type:"ticks",l:"Tick every service you offer today. Unticked ones come off the site.",o:["Tree removal","Trimming and pruning","Emergency storm cleanup","Stump grinding","Full stump and root removal","Lot and brush clearing","Brush chipping and haul-away","Tree health checks (disease, insects, damage)","Emerald ash borer treatment","Cabling and bracing weak trees","Tree planting","Firewood or wood chips for sale"]},
+  {id:"svcother",type:"text",l:"Anything missing from that list?"}
+ ]},
+ {t:"Insurance and credentials",need:true,lead:"Only list what you have in writing. The site shows exactly this and nothing more.",q:[
+  {id:"ins",type:"check",l:"Insurance you carry",o:["General liability","Workers’ comp","Not sure"]},
+  {id:"coi",type:"radio",l:"Will you send a certificate of insurance when a customer asks?",o:["Yes","No"]},
+  {id:"isa",type:"text",l:"ISA Certified Arborist? If yes, your certification number",h:"Leave blank if no."},
+  {id:"lic",type:"text",l:"Any state or local license or registration number?"},
+  {id:"pest",type:"radio",l:"Wisconsin pesticide applicator certification?",o:["Yes","No","I don’t do treatments"]},
+  {id:"safety",type:"check",l:"Safety training",o:["First aid / CPR","Chainsaw safety","Near-power-line training","Other"]},
+  {id:"groups",type:"text",l:"Member of a trade group? (TCIA, Wisconsin Arborist Association, other)"}
+ ]},
+ {t:"How a job works",need:true,lead:"The site says the things below. Tick each one that is true.",q:[
+  {id:"process",type:"ticks",l:"True for Apex",o:["The consult is free and done in person","The customer gets a written price before work starts","Cleanup is included (brush chipped and hauled, area raked)","Customers can keep the wood if they want it","You help customers find out if a permit is needed"]},
+  {id:"consultspeed",type:"text",l:"How soon can you usually get out for a consult?"},
+  {id:"stormspeed",type:"text",l:"In a storm emergency, how fast can you usually respond?"},
+  {id:"pay",type:"check",l:"Payment you take",o:["Cash","Check","Card","Venmo","Other"]},
+  {id:"deposit",type:"radio",l:"Deposit on big jobs?",o:["Yes","No","Depends on the job"]}
+ ]},
+ {t:"Equipment",q:[
+  {id:"equip",type:"ticks",l:"Tick what you have. It tells customers what size jobs you can take on.",o:["Bucket truck","Crane access","Chipper","Stump grinder","Skid steer or compact loader","Climbing gear for trees a truck can’t reach","Drone"]}
+ ]},
+ {t:"Crew",lead:"Text a clear photo of each person separately, in gear if possible.",q:[
+  {id:"crew1",type:"text",l:"Person 1: name, role, years in tree work, certifications"},
+  {id:"crew2",type:"text",l:"Person 2"},
+  {id:"crew3",type:"text",l:"Person 3"}
+ ]},
+ {t:"Online links and photos",q:[
+  {id:"fb",type:"text",l:"Facebook page link"},
+  {id:"ig",type:"text",l:"Instagram link"},
+  {id:"gbp",type:"text",l:"Google Business Profile link"},
+  {id:"otherlinks",type:"text",l:"TikTok, YouTube, Nextdoor or other links"},
+  {id:"photos",type:"check",l:"What photos or video do you have?",o:["Before-and-after job photos","My own drone footage","Truck or equipment with the logo","None yet"]}
+ ]},
+ {t:"In your own words",q:[
+  {id:"diff",type:"area",l:"In a sentence or two, what makes Apex different?"},
+  {id:"leaveoff",type:"area",l:"Anything you do NOT want on the site?"},
+  {id:"proud",type:"area",l:"A job you’re proud of that we could describe (no customer names)"}
+ ]},
+ {t:"All done",review:true}
+];
+let data={},i=0,canSave=true,sent=false;
+try{localStorage.setItem(KEY+"-t","1");localStorage.removeItem(KEY+"-t")}catch(e){canSave=false}
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s){data=s.data||{};i=Math.min(s.i||0,steps.length-1);sent=!!s.sent}}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function field(q){
+  const v=data[q.id];
+  if(q.type==="text")return `<div class="q"><label class="t" for="${q.id}">${q.l}</label><input type="text" id="${q.id}" value="${esc(v||"")}"${q.h?` aria-describedby="${q.id}-h"`:""}>${q.h?`<p class="hint" id="${q.id}-h">${q.h}</p>`:""}</div>`;
+  if(q.type==="area")return `<div class="q"><label class="t" for="${q.id}">${q.l}</label><textarea id="${q.id}"${q.h?` aria-describedby="${q.id}-h"`:""}>${esc(v||"")}</textarea>${q.h?`<p class="hint" id="${q.id}-h">${q.h}</p>`:""}</div>`;
+  const multi=q.type!=="radio",cls=q.type==="ticks"?"ticks":"chips",sel=multi?(v||[]):v;
+  return `<fieldset><legend>${q.l}</legend><div class="${cls}">${q.o.map((o,k)=>{const on=multi?sel.includes(o):sel===o;return `<label for="${q.id}-${k}"><input type="${multi?"checkbox":"radio"}" name="${q.id}" id="${q.id}-${k}" value="${esc(o)}"${on?" checked":""}><span>${o}</span></label>`}).join("")}</div></fieldset>`;
+}
+function summary(){
+  const out=[];
+  steps.forEach(s=>{if(!s.q)return;out.push(s.t.toUpperCase());s.q.forEach(q=>{let v=data[q.id];if(Array.isArray(v))v=v.join(", ");out.push("- "+q.l.replace(/\.$/,"")+": "+(v&&String(v).trim()?v:"(blank)"))});out.push("")});
+  return out.join("\n");
+}
+function render(){
+  const s=steps[i],st=$("stage");
+  $("barFill").style.width=(i/(steps.length-1)*100)+"%";
+  $("stepLbl").textContent=s.intro?"Start":s.review?"Finished":`Step ${i} of ${steps.length-2}`;
+  if(s.intro){
+    st.innerHTML=`<h1>Apex Tree Service website questions</h1><p class="lede">About 10 minutes. One short section per screen.</p><div class="card"><p>These answers make sure everything on the Apex website is accurate.</p><ul><li>Sections marked <span class="tag">Needed</span> are the ones the site needs. The rest can wait.</li><li>Short answers are fine. “Not sure” is better than a guess.</li><li>Your answers save on this device as you go, so you can stop and come back on the same phone or computer.</li><li>When you tap Finish, your answers are sent to ${YOUR_NAME} automatically. Nothing else to do.</li></ul><p style="margin:0;color:var(--soft)">Already confirmed: phone (715) 209-5645, email Apxtree@outlook.com, fully insured, serving Wisconsin, 24/7 storm response, free on-site consults.</p></div>`;
+  }else if(s.review){
+    st.innerHTML=`<h1 id="doneH">${sent?"Thank you":"Sending your answers"}</h1><p class="lede" id="doneMsg" role="status" aria-live="polite">${sent?"Your answers reached "+YOUR_NAME+". You're all done.":"One moment…"}</p><div class="done-acts" id="doneActs" hidden><button class="btn metal" type="button" id="retry">Try sending again</button><a class="btn ghost" id="mail" href="#">Send by email instead</a><button class="btn ghost" type="button" id="copy">Copy my answers</button></div><p id="copyMsg" role="status" aria-live="polite" style="min-height:1.4em"></p><details><summary style="cursor:pointer;color:var(--soft)">See my answers</summary><pre id="sum" tabindex="0" aria-label="Your answers"></pre></details>`;
+    $("sum").textContent=summary();
+    $("mail").href="mailto:"+SEND_TO+"?subject="+encodeURIComponent(BUSINESS+" answers")+"&body="+encodeURIComponent(summary());
+    $("copy").addEventListener("click",()=>{navigator.clipboard.writeText(summary()).then(()=>$("copyMsg").textContent="Copied. Paste it into a text or email to "+YOUR_NAME+".",()=>{$("copyMsg").textContent="Copy didn't work here. Open See my answers, select the text and copy it."})});
+    $("retry").addEventListener("click",sendAnswers);
+    if(!sent)sendAnswers();
+  }else{
+    st.innerHTML=`<h2>${s.t}${s.need?'<span class="tag">Needed</span>':'<span class="tag">Optional</span>'}</h2>${s.lead?`<p class="lede">${s.lead}</p>`:'<p class="lede"></p>'}<div class="card">${s.q.map(field).join("")}</div>`;
+  }
+  $("back").disabled=i===0;
+  $("next").hidden=!!s.review;
+  $("next").textContent=s.intro?"Start":i===steps.length-2?"Finish":"Next";
+  save();
+}
+function save(){
+  if(!canSave){$("saved").textContent="This browser can't save as you go. Please finish in one sitting.";return}
+  try{localStorage.setItem(KEY,JSON.stringify({i,data,sent}));$("saved").textContent=Object.keys(data).length?"Answers saved on this device as you go.":""}catch(e){}
+}
+let sending=false;
+function sendAnswers(){
+  if(sending)return;sending=true;
+  const msg=$("doneMsg"),acts=$("doneActs");
+  msg.textContent="Sending your answers to "+YOUR_NAME+"…";acts.hidden=true;
+  const fd=new FormData();
+  fd.append("_subject",BUSINESS+" answers");
+  fd.append("_template","table");
+  fd.append("_captcha","false");
+  fd.append("Business",BUSINESS);
+  steps.forEach(s=>{if(!s.q)return;s.q.forEach(q=>{let v=data[q.id];if(Array.isArray(v))v=v.join(", ");fd.append(s.t+": "+q.l.replace(/\.$/,""),v&&String(v).trim()?v:"(blank)")})});
+  fd.append("All answers (plain text)",summary());
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),20000);
+  fetch("https://formsubmit.co/ajax/"+SEND_TO,{method:"POST",headers:{Accept:"application/json"},body:fd,signal:ctl.signal})
+   .then(r=>r.json().then(j=>{if(!r.ok||String(j.success)!=="true")throw new Error(j.message||"failed")}))
+   .then(()=>{sent=true;save();$("doneH").textContent="Thank you";msg.textContent="Your answers reached "+YOUR_NAME+". You're all done.";})
+   .catch(()=>{$("doneH").textContent="Almost done";msg.textContent="Your answers are safe on this device, but they didn't send. Check your internet and tap Try sending again. If it still won't go, tap Send by email instead.";acts.hidden=false;})
+   .finally(()=>{clearTimeout(timer);sending=false;});
+}
+$("stage").addEventListener("input",e=>{
+  const t=e.target,id=t.name||t.id;if(!id)return;
+  if(t.type==="checkbox"){data[id]=[...document.querySelectorAll(`input[name="${id}"]:checked`)].map(x=>x.value)}
+  else data[id]=t.value;
+  sent=false;
+  save();
+});
+$("next").addEventListener("click",()=>{if(i<steps.length-1){i++;render();$("stage").querySelector("h1,h2")?.setAttribute("tabindex","-1");$("stage").querySelector("h1,h2")?.focus();scrollTo(0,0)}});
+$("back").addEventListener("click",()=>{if(i>0){i--;render();$("stage").querySelector("h1,h2")?.setAttribute("tabindex","-1");$("stage").querySelector("h1,h2")?.focus();scrollTo(0,0)}});
+render();
+window.claude?.hot?.snapshot?.(()=>({i,data}));
+}
+</script>
+<script>
+(function(){
+  var id="apex-questions";
+  function send(){parent.postMessage({id:id,height:document.documentElement.scrollHeight},"*");}
+  window.addEventListener("load",send);
+  window.addEventListener("resize",send);
+  if("ResizeObserver" in window){var qRO=new ResizeObserver(send);qRO.observe(document.body);}
+})();
+</script>
+</body>
+</html>
