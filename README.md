@@ -3,7 +3,9 @@
 Static one-page site. No build step. Push this folder's contents to the repo root.
 
 ## Files
-- index.html: the whole page (CSS and JS inline)
+- index.html: the home page (CSS and JS inline)
+- storm-damage.html, tree-removal.html, stump-grinding.html: focused landing pages
+- book.html: Book a free consult (pick a service, day and time of day; request is emailed to Apxtree@outlook.com through FormSubmit)
 - logo-mark.png, logo-word.png: header logo
 - logo-cut.webp: large logo (hero and footer)
 - hero-forest.jpg: hero background
@@ -11,6 +13,15 @@ Static one-page site. No build step. Push this folder's contents to the repo roo
 - forest-light.jpg: service area background
 - favicon.png, apple-touch-icon.png: browser and phone icons
 - compliance-notes.md: accessibility notes
+
+## Booking page settings (top of the script in book.html)
+- `CLOSED_DAYS`: days to hide, 0 = Sunday ... 6 = Saturday. Example: `[0]` hides Sundays.
+- `DAYS_AHEAD`: how many days to show (default 14).
+- `WINDOWS`: the time-of-day choices.
+- Requests are not confirmed automatically. The owner gets an email and calls or texts to confirm.
+
+## Form email activation (one time)
+The first time any form on the live site is sent, FormSubmit emails Apxtree@outlook.com an activation link. Click it once; after that every request arrives in that inbox. Free, no account.
 
 ## Quick edits inside index.html
 - Phone: search `PHONE=` (also in the tel: links, `tel:+17152095645`)

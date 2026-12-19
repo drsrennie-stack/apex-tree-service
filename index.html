@@ -202,8 +202,8 @@ textarea{min-height:120px;resize:vertical}
 .hint{font-size:14px;color:var(--soft);margin:4px 0 0}
 .radios{display:flex;flex-wrap:wrap;gap:10px}
 .radios label{display:flex;align-items:center;gap:10px;font-weight:500;border:1px solid #8a8a8f;border-radius:4px;padding:10px 16px;min-height:50px;cursor:pointer;margin:0}
-.radios input{width:20px;height:20px;accent-color:#c9cdd1}
-.radios label:has(input:checked){border-color:#fff;background:#2b2b2e}
+.radios input{width:20px;height:20px;accent-color:#d9a273}
+.radios label:has(input:checked){border-color:#d9a273;background:#2b2b2e}
 input[type=file]{font:15px Montserrat,sans-serif;color:var(--soft);max-width:100%}
 input[type=file]::file-selector-button{font:600 14px Montserrat,sans-serif;background:var(--steel);color:#111;border:1px solid #eef0f2;border-radius:4px;padding:10px 14px;margin-right:12px;cursor:pointer}
 .status{grid-column:1/-1;margin:0;font-weight:600}
@@ -269,7 +269,7 @@ footer .legal{max-width:1240px;margin:32px auto 0;padding-top:18px;border-top:1p
     <p class="lede">Call for a free consult. We look at the trees with you and give you a written price before any work starts.</p>
     <div class="ctas">
       <a class="btn metal-btn big" href="tel:+17152095645" data-call><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z" fill="#111"/></svg>Call for a free consult</a>
-      <a class="btn ghost big" href="#consult">Request a call back</a>
+      <a class="btn ghost big" href="book.html" target="_top">Book online</a>
     </div>
     <ul class="hero-meta" aria-label="Credentials, to be confirmed">
       <li>Fully insured</li>
@@ -364,7 +364,7 @@ footer .legal{max-width:1240px;margin:32px auto 0;padding-top:18px;border-top:1p
   <div class="wrap quote-grid">
     <div>
       <h2 id="qT" class="metal">Book a free consult</h2>
-      <p class="lede">Call us, or leave your number and we will call you back.</p>
+      <p class="lede">Call us, <a href="book.html" target="_top" style="color:var(--walnut)">pick a time online</a>, or leave your number and we will call you back.</p>
       <div class="call-card">
                 <p class="num metal" style="margin-top:0">(715) 209-5645</p>
         <a class="btn metal-btn big" href="tel:+17152095645" data-call><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z" fill="#111"/></svg>Call for a free consult</a>
@@ -396,6 +396,7 @@ footer .legal{max-width:1240px;margin:32px auto 0;padding-top:18px;border-top:1p
       <div class="full"><label for="fPhotos">Photos (optional)</label>
         <input type="file" id="fPhotos" name="photos" accept="image/*" multiple aria-describedby="photoHint">
         <p class="hint" id="photoHint">A wide shot of the whole tree helps us prepare for the consult.</p></div>
+      <div aria-hidden="true" style="position:absolute;left:-9999px"><label for="fHoney">Leave this empty</label><input type="text" id="fHoney" name="_honey" tabindex="-1" autocomplete="off"></div>
       <p class="status" id="formStatus" role="status" aria-live="polite"></p>
       <div class="full"><button class="btn metal-btn big" type="submit" style="width:100%">Request a call back</button></div>
     </form>
@@ -423,6 +424,7 @@ footer .legal{max-width:1240px;margin:32px auto 0;padding-top:18px;border-top:1p
         <li><a href="#area">Service area</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#consult">Free consult</a></li>
+        <li><a href="book.html" target="_top">Book online</a></li>
         <li><a href="https://www.treesaregood.org/findanarborist/verify" target="_blank" rel="noopener">Verify an ISA arborist<span class="sr"> (opens in a new tab)</span></a></li>
       </ul>
     </div>
@@ -446,16 +448,16 @@ if(PHONE){
 
 const ico=(p,i)=>`<svg width="60" height="60" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecc08e"/><stop offset="1" stop-color="#b97b47"/></linearGradient></defs><g fill="none" stroke="url(#g${i})" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${p}</g></svg>`;
 const svcs=[
-  {k:"removal",t:"Tree removal",d:"Dead, dying or too-close trees taken down in sections, even in tight spaces.",i:'<rect x="5" y="17" width="16" height="17" rx="3"/><path d="M8 17c0-7 10-7 10 0"/><path d="M5 23H2v8h3"/><circle cx="11" cy="27" r="2.5"/><path d="M21 21h20a4.5 4.5 0 0 1 0 9H21"/><path d="M23 21l1.5-2.5L26 21l1.5-2.5L29 21l1.5-2.5L32 21l1.5-2.5L35 21l1.5-2.5L38 21l1.5-2.5L41 21"/><path d="M23 30l1.5 2.5L26 30l1.5 2.5L29 30l1.5 2.5L32 30l1.5 2.5L35 30l1.5 2.5L38 30l1.5 2.5L41 30"/>'},
+  {k:"removal",pg:"tree-removal.html",t:"Tree removal",d:"Dead, dying or too-close trees taken down in sections, even in tight spaces.",i:'<rect x="5" y="17" width="16" height="17" rx="3"/><path d="M8 17c0-7 10-7 10 0"/><path d="M5 23H2v8h3"/><circle cx="11" cy="27" r="2.5"/><path d="M21 21h20a4.5 4.5 0 0 1 0 9H21"/><path d="M23 21l1.5-2.5L26 21l1.5-2.5L29 21l1.5-2.5L32 21l1.5-2.5L35 21l1.5-2.5L38 21l1.5-2.5L41 21"/><path d="M23 30l1.5 2.5L26 30l1.5 2.5L29 30l1.5 2.5L32 30l1.5 2.5L35 30l1.5 2.5L38 30l1.5 2.5L41 30"/>'},
   {k:"trimming",t:"Pruning and shaping",d:"Roof and line clearance, crown thinning and structural pruning for long-term health.",i:'<circle cx="13" cy="36" r="5"/><circle cx="25" cy="38" r="5"/><path d="M16.5 32.5 38 8c2 4 0 8-4 11L22 33.5"/><path d="M21 34 14 12c4 0 7 3 8 7l3 9"/>'},
-  {k:"storm",t:"Emergency storm work",d:"Fallen trees and hanging limbs cleared from homes, vehicles and driveways.",i:'<path d="M28 4 12 27h11l-4 17 18-25H26z"/>'},
-  {k:"stump",t:"Stump grinding",d:"Stumps ground below grade so you can replant, sod or build.",i:'<path d="M24 3.5c6 0 10 2.5 14 6.5s6.5 9 6 14.5-2.5 10-6.5 13.5-9 6-14 5.5-10-2-13.5-6S4 28.5 4 23.5 6 13 10 9s8-5.5 14-5.5z" stroke-width="2"/><path d="M24 9c4.5 0 7.5 2 10 4.5s4.5 6.5 4 10.5-2 7.5-5 10-6.5 4-10.5 3.5-7-1.5-9.5-4.5S9.5 27 9.5 23s1.5-7.5 4.5-10.5S19.5 9 24 9z"/><path d="M24 14.5c3 0 5 1.5 6.5 3.5s2.5 4.5 2 7-2 4.5-4 6-4.5 2-7 1.5-4.5-2-5.5-4-1.5-4.5-1-6.5 1.5-4.5 3.5-6 3.5-1.5 5.5-1.5z"/><circle cx="24" cy="24" r="4"/><circle cx="24" cy="24" r="0.8" fill="#d9a273"/><path d="M26 3.8l-1.5 6 1 4-1.5 5"/>'},
+  {k:"storm",pg:"storm-damage.html",t:"Emergency storm work",d:"Fallen trees and hanging limbs cleared from homes, vehicles and driveways.",i:'<path d="M28 4 12 27h11l-4 17 18-25H26z"/>'},
+  {k:"stump",pg:"stump-grinding.html",t:"Stump grinding",d:"Stumps ground below grade so you can replant, sod or build.",i:'<path d="M24 3.5c6 0 10 2.5 14 6.5s6.5 9 6 14.5-2.5 10-6.5 13.5-9 6-14 5.5-10-2-13.5-6S4 28.5 4 23.5 6 13 10 9s8-5.5 14-5.5z" stroke-width="2"/><path d="M24 9c4.5 0 7.5 2 10 4.5s4.5 6.5 4 10.5-2 7.5-5 10-6.5 4-10.5 3.5-7-1.5-9.5-4.5S9.5 27 9.5 23s1.5-7.5 4.5-10.5S19.5 9 24 9z"/><path d="M24 14.5c3 0 5 1.5 6.5 3.5s2.5 4.5 2 7-2 4.5-4 6-4.5 2-7 1.5-4.5-2-5.5-4-1.5-4.5-1-6.5 1.5-4.5 3.5-6 3.5-1.5 5.5-1.5z"/><circle cx="24" cy="24" r="4"/><circle cx="24" cy="24" r="0.8" fill="#d9a273"/><path d="M26 3.8l-1.5 6 1 4-1.5 5"/>'},
   {k:"health",t:"Tree health care",d:"Assessments for disease, pests and structure, with a plan to save the tree when possible.",i:'<path d="M10 38C10 20 22 10 38 10c0 18-10 28-28 28z"/><path d="M10 38 30 18"/><path d="M19 29l-1-7M24 24l-1-6M24 24l6 1M19 29l6 1"/>'},
   {k:"clearing",t:"Lot and brush clearing",d:"Overgrowth, saplings and debris cleared for building, fire safety or views.",i:'<path d="M14 6 6 22h16z"/><path d="M14 14 4 32h20z"/><path d="M14 32v8"/><path d="M34 14l-6 12h12z"/><path d="M34 20l-8 14h16z"/><path d="M34 34v6"/><path d="M2 40h44"/>'}
 ];
-$("svcGrid").innerHTML=svcs.map((s,i)=>`<article class="card">${ico(s.i,i)}<h3>${s.t}</h3><p>${s.d}</p><a class="btn ti" href="#consult" data-svc="${s.k}">Book a free consult<span class="sr"> for ${s.t.toLowerCase()}</span></a></article>`).join("");
+$("svcGrid").innerHTML=svcs.map((s,i)=>`<article class="card">${ico(s.i,i)}<h3>${s.t}</h3><p>${s.d}</p>${s.pg?`<p style="margin:-8px 0 18px"><a href="${s.pg}" target="_top" style="color:var(--walnut)">Learn more<span class="sr"> about ${s.t.toLowerCase()}</span></a></p>`:""}<a class="btn ti" href="book.html?svc=${s.k}" target="_top" data-svc="${s.k}">Book a free consult<span class="sr"> for ${s.t.toLowerCase()}</span></a></article>`).join("");
 $("fSvc").innerHTML='<option value="">Not sure yet</option>'+svcs.map(s=>`<option value="${s.k}">${s.t}</option>`).join("");
-$("footSvc").innerHTML=svcs.map(s=>`<li><a href="#services">${s.t}</a></li>`).join("");
+$("footSvc").innerHTML=svcs.map(s=>`<li><a href="${s.pg||"#services"}"${s.pg?' target="_top"':""}>${s.t}</a></li>`).join("");
 $("yr").textContent=new Date().getFullYear();
 
 /* social icons: paste each profile URL into url. Icons without a URL show dimmed until linked. Paths from Simple Icons (CC0). */
@@ -550,10 +552,21 @@ $("quoteForm").addEventListener("submit",e=>{
   const v=id=>$(id).value.trim(),when=f.querySelector('input[name=when]:checked').value,svc=$("fSvc").selectedOptions[0].text;
   const body=["Name: "+v("fName"),"Phone: "+v("fPhone"),"Job address or ZIP: "+v("fAddr"),"Best time to call: "+v("fTime"),"Service: "+svc,"How soon: "+when,"","Notes: "+v("fMsg")].join("\n");
   const href="mailto:Apxtree@outlook.com?subject="+encodeURIComponent("Call-back request: "+v("fName"))+"&body="+encodeURIComponent(body);
-  st.className="status ok";st.textContent="";
-  const a=document.createElement("a");a.href=href;a.className="btn metal-btn";a.textContent="Send this request by email";
-  const t=document.createElement("p");t.style.margin="0 0 12px";t.textContent="Almost done. Tap below to send your request from your email app to Apxtree@outlook.com. Photos can be attached there. Or call (715) 209-5645.";
-  st.append(t,a);
+  const btn=f.querySelector("button[type=submit]");
+  const showMail=msg=>{st.className="status ok";st.textContent="";const t=document.createElement("p");t.style.margin="0 0 12px";t.textContent=msg;const a=document.createElement("a");a.href=href;a.className="btn metal-btn";a.textContent="Send this request by email";st.append(t,a)};
+  if(f.querySelector("#fHoney").value){return}
+  const fd=new FormData();
+  fd.append("_subject","Call-back request: "+v("fName"));
+  fd.append("_template","table");fd.append("_captcha","false");
+  fd.append("Name",v("fName"));fd.append("Phone",v("fPhone"));fd.append("Job address or ZIP",v("fAddr"));
+  fd.append("Best time to call",v("fTime"));fd.append("Service",svc);fd.append("How soon",when);fd.append("Notes",v("fMsg")||"(none)");
+  const files=$("fPhotos").files;fd.append("Photos",files.length?files.length+" photo(s) chosen. Ask the customer to text or email them.":"None");
+  btn.disabled=true;btn.textContent="Sending...";st.className="status";st.textContent="Sending your request...";
+  fetch("https://formsubmit.co/ajax/Apxtree@outlook.com",{method:"POST",headers:{Accept:"application/json"},body:fd})
+   .then(r=>r.json().then(j=>{if(!r.ok||String(j.success)!=="true")throw new Error(j.message||"failed")}))
+   .then(()=>{st.className="status ok";st.textContent="Thank you, your request was sent. Apex Tree Service will call you back soon. For anything urgent, call (715) 209-5645."+(files.length?" You can text your photos to that number too.":"");f.reset();})
+   .catch(()=>showMail("We couldn't send that automatically. Tap below to send it from your email app instead, or call (715) 209-5645."))
+   .finally(()=>{btn.disabled=false;btn.textContent="Request a call back"});
 });
 }
 </script>

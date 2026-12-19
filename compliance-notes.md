@@ -2,7 +2,7 @@
 
 ## 1. Project
 - Project: Apex Tree Service website (design preview)
-- Files covered: index.html
+- Files covered: index.html, storm-damage.html, tree-removal.html, stump-grinding.html, book.html
 - Date: December 19, 2026
 
 ## 2. WCAG version and target
@@ -35,12 +35,15 @@ WCAG 2.2, level AA met by design; AAA contrast targeted on body text.
 ## 4. Keyboard navigation flow
 Skip link, logo, menu button (under 960px), nav links, header estimate button, hero buttons, tree checker checkboxes, result "Request this visit" (prefills the form and moves focus to Name), service "Get a quote" links, ZIP input and button, FAQ buttons, form fields in reading order, submit, footer links. Escape closes the mobile menu and returns focus to the menu button.
 
+book.html: skip link, header, storm call link, service checkboxes, day radio group (arrow keys move between days; each day has a full spoken name such as "Tuesday, December 22"), time-of-day radio group, contact fields, home yes/no radios, notes, submit. Errors are announced in a polite live region and focus moves to the first missing item. After sending, focus moves to the "Request sent" heading.
+
 ## 5. Screen reader testing
 Not yet run on a real reader. Structure was built for NVDA and VoiceOver (landmarks, labelled regions, live regions). Run both before launch.
 
 ## 6. Known limitations and remediation
 - In-page anchor links do not carry target="_top", because they scroll within the page; adding it would reload the parent when embedded. Any link to a separate page on the site will get target="_top" when those pages exist.
-- Quote form is not connected to an inbox yet; it shows a preview message on submit.
+- Forms post to FormSubmit (free) and fall back to a prefilled email link if sending fails. Needs one-time activation from the Apxtree@outlook.com inbox.
+- book.html takes requests only. It does not block taken times; the owner confirms each one. A scheduling app (Jobber or Housecall Pro) can replace it later.
 - Business facts (email, license, years, rating, service area, crew names and credentials) are dashed placeholders.
 - Hero uses a stand-in Pexels forest photo with a slow drift; a Pause motion button meets 2.2.2 and motion stops under prefers-reduced-motion. Drone video drops in via HERO_VIDEO.
 - Metal gradient text falls back to solid color in forced-colors mode.
